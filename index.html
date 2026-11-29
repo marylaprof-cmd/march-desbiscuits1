@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Je me corrige : analyser le marché des biscuits et gâteaux</title>
+<style>
+  :root {
+    --navy:#1E2761; --ink:#1A1A2E; --muted:#5B5F73; --line:#D9D6CC; --bg:#F7F6F1; --card:#fff;
+    --blue:#185FA5; --blue-bg:#E6F1FB; --blue-dk:#0C447C;
+    --green:#0F6E56; --green-bg:#E1F5EE; --green-dk:#085041;
+    --red:#A32D2D; --red-bg:#FCEBEB; --red-dk:#791F1F;
+    --amber:#854F0B; --amber-bg:#FAEEDA; --amber-dk:#633806;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Calibri,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:16px; }
+  header.top { background:var(--navy); color:#fff; padding:26px 20px 20px; }
+  header.top .wrap { max-width:1000px; margin:0 auto; }
+  header.top .kick { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#CADCFC; font-weight:700; }
+  header.top h1 { margin:6px 0 6px; font-size:26px; line-height:1.25; font-family:Georgia,Cambria,serif; }
+  header.top p { margin:0; color:#CADCFC; font-size:14.5px; }
+  nav.tabs { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  nav.tabs .wrap { max-width:1000px; margin:0 auto; display:flex; gap:2px; overflow-x:auto; padding:0 10px; }
+  nav.tabs button { border:none; background:none; padding:13px 14px; font:inherit; font-size:14.5px; color:var(--muted); cursor:pointer; white-space:nowrap; border-bottom:3px solid transparent; }
+  nav.tabs button:hover { color:var(--navy); }
+  nav.tabs button.on { color:var(--navy); font-weight:700; border-bottom-color:var(--navy); }
+  main { max-width:1000px; margin:0 auto; padding:22px 16px 60px; }
+  .panel { display:none; } .panel.on { display:block; }
+  h2 { font-family:Georgia,Cambria,serif; color:var(--navy); font-size:22px; margin:0 0 8px; }
+  h3 { color:var(--navy); font-size:17px; margin:22px 0 8px; }
+  p { margin:0 0 10px; }
+  .lead { font-size:16.5px; color:var(--muted); margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:0 0 14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:760px){ .grid2,.grid3{grid-template-columns:1fr;} h2{font-size:20px;} header.top h1{font-size:22px;} }
+  .callout { border-left:4px solid var(--navy); background:#fff; border-radius:8px; padding:12px 16px; margin:0 0 14px; border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .callout.red { border-left-color:var(--red); background:var(--red-bg); } .callout.green { border-left-color:var(--green); background:var(--green-bg); }
+  .callout.amber { border-left-color:var(--amber); background:var(--amber-bg); } .callout.blue { border-left-color:var(--blue); background:var(--blue-bg); }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:20px; letter-spacing:.02em; }
+  .t-off { background:var(--green-bg); color:var(--green-dk); } .t-dem { background:var(--blue-bg); color:var(--blue-dk); }
+  .t-ent { background:var(--red-bg); color:var(--red-dk); } .t-mix { background:var(--amber-bg); color:var(--amber-dk); } .t-int { background:#E8E9F4; color:var(--navy); }
+  button.btn { font:inherit; font-size:14.5px; padding:9px 16px; border-radius:9px; border:1px solid var(--navy); background:var(--navy); color:#fff; cursor:pointer; }
+  button.btn.sec { background:#fff; color:var(--navy); } button.btn:hover { opacity:.9; }
+  details { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:0 0 10px; }
+  details summary { cursor:pointer; font-weight:600; color:var(--navy); } details[open] summary { margin-bottom:8px; }
+  .mistakes details summary::marker { color:var(--red); }
+  table { border-collapse:collapse; width:100%; font-size:14.5px; } th,td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; } th { background:#EFEEE6; }
+  /* documents */
+  .docs { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-bottom:12px; }
+  .doc { text-align:left; border:2px solid var(--line); background:#fff; border-radius:11px; padding:10px 12px; cursor:pointer; font:inherit; }
+  .doc b { font-size:15px; color:var(--navy); display:block; } .doc small { color:var(--muted); display:block; margin:2px 0 6px; font-size:12.5px; line-height:1.3; }
+  .doc.on { border-color:var(--navy); box-shadow:0 0 0 3px #CADCFC; }
+  #docDetail { min-height:90px; }
+  /* tri */
+  .score { font-weight:700; color:var(--navy); margin-left:10px; }
+  .qcard { background:#fff; border:1px solid var(--line); border-radius:11px; padding:12px 14px; margin-bottom:10px; }
+  .qcard .txt { font-weight:600; margin-bottom:8px; }
+  .choices { display:flex; gap:8px; flex-wrap:wrap; }
+  .choices button { font:inherit; font-size:14px; padding:7px 14px; border-radius:20px; border:2px solid var(--line); background:#fff; cursor:pointer; }
+  .choices button:hover:not(:disabled) { border-color:var(--navy); } .choices button:disabled { cursor:default; opacity:.85; }
+  .choices button.ok { border-color:var(--green); background:var(--green-bg); color:var(--green-dk); font-weight:700; }
+  .choices button.ko { border-color:var(--red); background:var(--red-bg); color:var(--red-dk); }
+  .fb { margin-top:9px; font-size:14.5px; padding:9px 12px; border-radius:8px; display:none; } .fb.show { display:block; }
+  .fb.good { background:var(--green-bg); border-left:4px solid var(--green); } .fb.bad { background:var(--red-bg); border-left:4px solid var(--red); }
+  /* modèle */
+  .note p.para { margin:0 0 14px; line-height:1.9; }
+  .note h4 { margin:16px 0 6px; font-size:16px; color:var(--navy); }
+  .snt { background:none; border:none; border-bottom:2px dotted transparent; font:inherit; color:inherit; padding:1px 0; cursor:pointer; text-align:left; border-radius:3px; }
+  .annot .snt.k-off { background:#E9F7F1; border-bottom-color:var(--green); } .annot .snt.k-dem { background:#EAF3FC; border-bottom-color:var(--blue); } .annot .snt.k-int { background:#EEEFF8; border-bottom-color:var(--navy); }
+  .snt.sel { outline:3px solid #CADCFC; background:#FFF6D6 !important; }
+  #notePanel { position:sticky; bottom:8px; box-shadow:0 4px 18px rgba(0,0,0,.14); }
+  .legend span { margin-right:14px; font-size:13.5px; }
+  /* analyseur */
+  textarea#myNote { width:100%; min-height:230px; font:inherit; padding:12px; border-radius:10px; border:2px solid var(--line); resize:vertical; }
+  textarea#myNote:focus { outline:none; border-color:var(--navy); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; } .stat b { display:block; font-size:22px; color:var(--navy); } .stat span { font-size:13px; color:var(--muted); }
+  .stat.warn { border-color:var(--red); background:var(--red-bg); } .stat.good { border-color:var(--green); background:var(--green-bg); }
+  #preview { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; white-space:pre-wrap; line-height:1.8; font-size:15px; min-height:60px; }
+  mark.num { background:#BFE8D6; border-radius:3px; padding:0 2px; } mark.ent { background:#F6B9B9; border-radius:3px; padding:0 2px; } mark.src { background:#BBD9F5; border-radius:3px; padding:0 2px; }
+  .grid-row { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); }
+  .grid-row .lab small { display:block; color:var(--muted); font-size:13px; }
+  .grid-row .auto { font-size:11.5px; font-weight:700; padding:1px 8px; border-radius:12px; margin-left:6px; }
+  .auto.y { background:var(--green-bg); color:var(--green-dk); } .auto.n { background:var(--amber-bg); color:var(--amber-dk); }
+  .grp { font-weight:700; margin:14px 0 2px; padding:6px 10px; border-radius:8px; }
+  .big { font-size:34px; font-weight:800; font-family:Georgia,serif; color:var(--navy); }
+  select, input[type=text] { font:inherit; padding:7px 10px; border:2px solid var(--line); border-radius:8px; }
+  input[type=checkbox] { width:22px; height:22px; accent-color:var(--navy); }
+  .lvl { padding:12px 16px; border-radius:10px; margin:10px 0; font-weight:600; }
+  /* taux */
+  .formula { font-size:20px; text-align:center; padding:16px; background:#fff; border:2px solid var(--navy); border-radius:12px; font-family:Georgia,serif; margin-bottom:14px; }
+  .frac { display:inline-block; vertical-align:middle; text-align:center; } .frac > span { display:block; padding:0 6px; } .frac > span:first-child { border-bottom:2px solid var(--navy); }
+  .calcrow { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0; }
+  .calcrow input { width:120px; }
+  .steps li { margin-bottom:6px; }
+  /* cap */
+  .builder input { width:100%; margin-bottom:8px; }
+  .pill { display:inline-block; font-weight:700; padding:1px 9px; border-radius:12px; font-size:13px; }
+  .p-c { background:var(--blue-bg); color:var(--blue-dk); } .p-a { background:var(--green-bg); color:var(--green-dk); } .p-p { background:var(--amber-bg); color:var(--amber-dk); }
+  .opt { display:block; width:100%; text-align:left; font:inherit; padding:10px 14px; margin:0 0 8px; border:2px solid var(--line); background:#fff; border-radius:10px; cursor:pointer; }
+  .opt:hover:not(:disabled) { border-color:var(--navy); } .opt.ok { border-color:var(--green); background:var(--green-bg); } .opt.ko { border-color:var(--red); background:var(--red-bg); }
+  .skel { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:10px 0 14px; }
+  .skel > div { flex:1 1 200px; border-radius:10px; padding:10px 12px; border:2px solid; } .skel .arr { flex:0 0 auto; align-self:center; border:none; padding:0; font-size:22px; color:var(--muted); }
+  @media print { header.top, nav.tabs, .noprint, button.btn { display:none !important; } .panel { display:block !important; } main { padding:0; } .panel:not(.on) { display:none !important; } body { background:#fff; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="kick">Bac pro Métiers du Commerce et de la Vente · E22 · Les Deux Gourmands (session 2015)</div>
+  <h1>Je me corrige : analyser le marché des biscuits et gâteaux</h1>
+  <p>Partie 1 du sujet : note structurée, taux d'évolution, arguments, justification. Clique, essaie, et compare avec le corrigé.</p>
+</div></header>
+
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+
+<main>
+
+<!-- ========== 1. COMPRENDRE ========== -->
+<section class="panel" id="p-comprendre">
+  <h2>1. Comprendre ce que le sujet demande</h2>
+  <p class="lead">Beaucoup de copies ont décrit l'entreprise au lieu d'analyser le marché, et le texte n'était pas structuré. Commençons par là.</p>
+
+  <div class="callout blue">
+    <b>La consigne 1.1, mot pour mot :</b> « Rédiger, sous la forme d'une <u>note structurée</u> d'une <u>trentaine de lignes</u>, une analyse du <u>marché</u> des biscuits et gâteaux en France présentant : <b>l'offre</b> sur ce marché, <b>la demande</b> sur ce marché. »
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="border-top:4px solid var(--red)">
+      <span class="tag t-ent">L'entreprise</span>
+      <h3 style="margin-top:8px">Les Deux Gourmands</h3>
+      <p>C'est <b>une seule</b> entreprise : ses fondateurs, son atelier, ses 3 000 biscuits par jour, ses 50 points de vente.</p>
+      <p><b>→ Pas dans la note 1.1.</b></p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--green)">
+      <span class="tag t-off">Le marché</span>
+      <h3 style="margin-top:8px">Tout le secteur en France</h3>
+      <p>Ce sont <b>toutes</b> les entreprises qui vendent des biscuits (l'<b>offre</b>) et <b>tous</b> les consommateurs qui en achètent (la <b>demande</b>).</p>
+      <p><b>→ C'est ça qu'on te demande d'analyser.</b></p>
+    </div>
+  </div>
+  <div class="callout amber"><b>L'image à retenir :</b> l'entreprise, c'est la photo de <u>ta maison</u>. Le marché, c'est la photo de <u>tout le quartier</u> : toutes les maisons, tous les habitants. La note 1.1 est la photo du quartier.</div>
+
+  <h3>Les 3 erreurs les plus fréquentes (clique pour voir comment les corriger)</h3>
+  <div class="mistakes">
+    <details>
+      <summary>Erreur 1 : j'ai parlé des Deux Gourmands au lieu du marché</summary>
+      <p><b>Pourquoi c'est un problème :</b> le correcteur cherche des informations sur le <i>marché</i>. Une phrase sur l'entreprise ne rapporte aucun point dans la partie 1.1.</p>
+      <p><b>Le test à faire sur chaque phrase :</b> « De qui parle ma phrase ? » Si c'est <i>Les Deux Gourmands</i>, <i>Louis Bataille</i> ou <i>Guillaume Caffin</i> → à supprimer. Si c'est <i>les Français</i>, <i>les fabricants</i>, <i>le marché</i> → c'est bon.</p>
+      <p>Compare : <button class="btn sec" id="beforeAfter">Corriger l'exemple →</button></p>
+      <div class="card" id="baBox" style="margin-top:8px"></div>
+    </details>
+    <details>
+      <summary>Erreur 2 : mon texte n'était pas structuré</summary>
+      <p><b>Pourquoi c'est un problème :</b> 2 points sur 10 sont donnés rien que pour la structure et l'orthographe. Un correcteur doit retrouver l'offre et la demande en <u>un coup d'œil</u>.</p>
+      <p><b>Le plan à suivre (c'est toujours le même) :</b></p>
+      <div class="skel">
+        <div style="border-color:#8B8FA8;background:#EEEFF8"><b>Introduction</b><br>1 ou 2 phrases : de quel marché parle-t-on et que va-t-on présenter ?</div><div class="arr">→</div>
+        <div style="border-color:var(--green);background:var(--green-bg)"><b>A. L'offre</b><br>4 idées, 4 paragraphes courts.</div><div class="arr">→</div>
+        <div style="border-color:var(--blue);background:var(--blue-bg)"><b>B. La demande</b><br>3 idées, 3 paragraphes courts.</div>
+      </div>
+      <p><b>La règle d'or :</b> <u>1 idée = 1 paragraphe = 1 chiffre = 1 source</u> (par exemple « (doc 4) »). Saute une ligne entre chaque paragraphe et écris les titres A et B en entier.</p>
+    </details>
+    <details>
+      <summary>Erreur 3 : j'ai écrit des généralités, sans chiffres ni documents</summary>
+      <p><b>Pourquoi c'est un problème :</b> « Les gens aiment les biscuits » ne rapporte rien. Le corrigé attend des <b>chiffres précis, avec l'année et le document</b>.</p>
+      <p><b>Avant :</b> « Il y a beaucoup de concurrents et les gens consomment beaucoup. »<br>
+      <b>Après :</b> « Chaque Français consomme en moyenne 8,39 kg de biscuits et gâteaux par an (doc 4). »</p>
+      <p>Une bonne phrase de note = <b>un fait + un chiffre + une année + le document d'où il vient</b>.</p>
+    </details>
+  </div>
+
+  <h3>Où trouver quoi ? (clique sur un document)</h3>
+  <div class="docs" id="docs"></div>
+  <div class="card" id="docDetail">Clique sur un document pour voir à quoi il sert.</div>
+
+  <h3>Le barème de la question 1.1 (10 points)</h3>
+  <table>
+    <tr><th>Ce que le correcteur regarde</th><th>Points</th></tr>
+    <tr><td>Structure et orthographe</td><td>2</td></tr>
+    <tr><td><span class="tag t-off">A. L'offre</span> : évolution du CA et de la production · volume et répartition · les acteurs · la distribution</td><td>4 (1 + 1 + 1 + 1)</td></tr>
+    <tr><td><span class="tag t-dem">B. La demande</span> : consommation par habitant · le goûter · les attentes des consommateurs</td><td>4 (1 + 1 + 2)</td></tr>
+    <tr><td><b>Total</b></td><td><b>10</b></td></tr>
+  </table>
+</section>
+
+<!-- ========== 2. TRI ========== -->
+<section class="panel" id="p-tri">
+  <h2>2. Entreprise, offre ou demande ?</h2>
+  <p class="lead">Pour chaque phrase, choisis où elle va. Si tu te trompes, on t'explique pourquoi.</p>
+  <div class="callout blue">
+    <b>3 questions pour décider :</b><br>
+    1) La phrase parle-t-elle <u>d'une seule entreprise</u> (Les Deux Gourmands) ? → <span class="tag t-ent">Entreprise : hors note 1.1</span><br>
+    2) Parle-t-elle de ce que <u>proposent les fabricants</u> (acteurs, chiffre d'affaires, production, distribution) ? → <span class="tag t-off">Offre</span><br>
+    3) Parle-t-elle de ce que <u>font ou veulent les consommateurs</u> (quantités consommées, habitudes, goûts) ? → <span class="tag t-dem">Demande</span>
+  </div>
+  <p><button class="btn sec" id="triReset">Recommencer</button><span class="score" id="triScore"></span></p>
+  <div id="triList"></div>
+</section>
+
+<!-- ========== 3. MODELE ========== -->
+<section class="panel" id="p-modele">
+  <h2>3. Une note bien rédigée, phrase par phrase</h2>
+  <p class="lead">Voici un exemple de note (environ 30 lignes). Clique sur une phrase pour voir d'où vient l'information et pourquoi elle rapporte des points.</p>
+  <div class="callout green">C'est un exemple construit à partir du corrigé officiel. Il n'y a pas qu'une seule bonne rédaction : ce qui compte, ce sont les idées, les chiffres, les sources et la structure.</div>
+  <p class="legend"><span><span class="tag t-int">Introduction</span></span><span><span class="tag t-off">Offre</span></span><span><span class="tag t-dem">Demande</span></span>
+  <label class="noprint" style="font-size:14px"><input type="checkbox" id="annotOn" checked style="width:16px;height:16px;vertical-align:middle"> Afficher les couleurs</label></p>
+  <div class="card note annot" id="note"></div>
+  <div class="card" id="notePanel">👆 Clique sur une phrase de la note.</div>
+</section>
+
+<!-- ========== 4. MA NOTE ========== -->
+<section class="panel" id="p-manote">
+  <h2>4. Je corrige ma propre note</h2>
+  <p class="lead">Recopie ou colle ici la note que tu as rendue. Le tableau te dit ce qu'il manque. Ton texte reste sur ton ordinateur : rien n'est envoyé.</p>
+  <textarea id="myNote" spellcheck="true" lang="fr" placeholder="Colle ta note ici (garde tes titres A et B et tes retours à la ligne)…"></textarea>
+  <p class="noprint" style="margin-top:8px"><button class="btn" id="goAnalyse">Analyser ma note</button> <button class="btn sec" id="fillModel">Tester avec la note modèle</button></p>
+  <div id="analysis" style="display:none">
+    <h3>Ce que je constate</h3>
+    <div class="stats" id="stats"></div>
+    <div id="warnEnt"></div>
+    <h3>Ma note vue par un correcteur</h3>
+    <p class="legend"><span><mark class="num">chiffre</mark></span><span><mark class="src">source (doc 4…)</mark></span><span><mark class="ent">mot sur l'entreprise</mark></span></p>
+    <div id="preview"></div>
+    <h3>Mon bilan sur 10</h3>
+    <p style="color:var(--muted);font-size:14.5px">« Repéré » veut dire que j'ai trouvé les mots-clés. <b>Vérifie toujours toi-même</b> : coche ou décoche si je me suis trompé. Pour chaque point manquant, ouvre « Ce qu'il fallait écrire ».</p>
+    <div id="gridBox"></div>
+    <div class="card" style="margin-top:14px"><div>Ma note : <span class="big" id="total">0</span><span style="font-size:20px"> / 10</span></div><div class="lvl" id="lvl"></div>
+    <p class="noprint"><button class="btn sec" onclick="window.print()">Imprimer mon bilan</button></p></div>
+  </div>
+</section>
+
+<!-- ========== 5. TAUX ========== -->
+<section class="panel" id="p-taux">
+  <h2>5. Le taux d'évolution (question 1.2)</h2>
+  <p class="lead">3 points : 1 point pour chaque taux et 1 point pour le détail du calcul de 2013/2008.</p>
+  <div class="formula">Taux d'évolution (%) = <span class="frac"><span>Valeur d'arrivée − Valeur de départ</span><span>Valeur de départ</span></span> × 100</div>
+  <div class="callout amber"><b>La clé : la valeur de départ, c'est l'année la plus ancienne.</b> Dans « 2013/2012 », on part de <b>2012</b> et on arrive à <b>2013</b>. On divise <u>toujours par la valeur de départ</u>.</div>
+
+  <div class="card">
+    <table>
+      <tr><th>Année</th><th>2008</th><th>2012</th><th>2013</th></tr>
+      <tr><td>Chiffre d'affaires (millions d'€) (doc 4)</td><td>2 400</td><td>1 963</td><td>2 025</td></tr>
+    </table>
+  </div>
+
+  <h3>À toi de calculer (arrondis à 2 chiffres après la virgule)</h3>
+  <div class="card">
+    <div class="calcrow"><b>2013/2012 :</b><span>départ = ?  arrivée = ?</span><input type="text" id="t1" inputmode="decimal" placeholder="ex : 3,16"> %</div>
+    <div class="fb" id="f1"></div>
+    <div class="calcrow" style="margin-top:14px"><b>2013/2008 :</b><span>départ = ?  arrivée = ?</span><input type="text" id="t2" inputmode="decimal" placeholder="ex : -15,62"> %</div>
+    <div class="fb" id="f2"></div>
+    <p style="margin-top:12px"><button class="btn" id="checkTaux">Vérifier</button> <button class="btn sec" id="showSteps">Voir le calcul pas à pas</button></p>
+    <div id="steps" style="display:none" class="callout green">
+      <p><b>2013/2012 :</b> départ = 1 963 (2012), arrivée = 2 025 (2013)</p>
+      <p>(2 025 − 1 963) ÷ 1 963 × 100 = 62 ÷ 1 963 × 100 = <b>+ 3,16 %</b></p>
+      <p><b>2013/2008 :</b> départ = 2 400 (2008), arrivée = 2 025 (2013)</p>
+      <p>(2 025 − 2 400) ÷ 2 400 × 100 = − 375 ÷ 2 400 × 100 = <b>− 15,62 %</b></p>
+      <p><b>Phrase pour justifier :</b> « Le chiffre d'affaires du marché a augmenté de 3,16 % entre 2012 et 2013, mais il a baissé de 15,62 % par rapport à 2008. »</p>
+    </div>
+  </div>
+  <div class="callout blue"><b>Le savais-tu ?</b> Le signe compte. Un résultat négatif veut dire une <b>baisse</b>, un résultat positif une <b>hausse</b>. Écris-le dans ta phrase : « hausse de… » ou « baisse de… ».</div>
+  <div class="callout red"><b>À propos du corrigé :</b> dans la note du corrigé, on trouve « − 18,5 % » pour 2013/2008, alors que le calcul de l'annexe donne <b>− 15,62 %</b>. Ces 18,5 % viennent d'une division par 2 025 (valeur d'arrivée) au lieu de 2 400 (valeur de départ). C'est justement l'erreur à ne pas faire : utilise <b>− 15,62 %</b>.</div>
+</section>
+
+<!-- ========== 6. ARGUMENTS ========== -->
+<section class="panel" id="p-cap">
+  <h2>6. Les 3 arguments structurés (question 1.3)</h2>
+  <p class="lead">Ici, et seulement ici, on parle des biscuits des Deux Gourmands : on les présente à des prospects au salon. C'est 6 points, soit 2 points par argument.</p>
+  <div class="callout red"><b>Attention au barème : « 2 points par argument cohérent, ou 0 si l'argument n'est pas structuré ».</b> Un argument sans caractéristique, ou sans avantage, ou sans preuve, vaut 0.</div>
+  <div class="skel">
+    <div style="border-color:var(--blue);background:var(--blue-bg)"><span class="pill p-c">C</span> <b>Caractéristique</b><br>Ce que <u>est</u> le produit. Un fait objectif.</div><div class="arr">→</div>
+    <div style="border-color:var(--green);background:var(--green-bg)"><span class="pill p-a">A</span> <b>Avantage</b><br>Ce que ça <u>apporte au client</u>. Réponds à « et alors, pour moi ? »</div><div class="arr">→</div>
+    <div style="border-color:var(--amber);background:var(--amber-bg)"><span class="pill p-p">P</span> <b>Preuve</b><br>Un fait <u>vérifiable</u> : un chiffre, un lieu, un sondage, un document.</div>
+  </div>
+
+  <h3>Entraîne-toi : C, A ou P ?</h3>
+  <p><button class="btn sec" id="capReset">Recommencer</button><span class="score" id="capScore"></span></p>
+  <div id="capList"></div>
+
+  <h3>Construis ton argument</h3>
+  <div class="card builder">
+    <label>Caractéristique (le produit est…)</label><input type="text" id="bC" placeholder="Fabrication artisanale">
+    <label>Avantage (pour le client, cela…)</label><input type="text" id="bA" placeholder="est un signe de qualité des saveurs">
+    <label>Preuve (la preuve : …)</label><input type="text" id="bP" placeholder="atelier dans la ferme de famille à Crespières, 3 000 biscuits par jour (doc 1)">
+    <div class="callout green" id="bOut" style="margin-top:10px">Remplis les 3 cases pour voir ton argument rédigé.</div>
+    <div id="bCheck"></div>
+  </div>
+  <h3>Le corrigé</h3>
+  <table>
+    <tr><th>Caractéristique</th><th>Avantage</th><th>Preuve</th></tr>
+    <tr><td>Biscuits 100 % français</td><td>Produits de terroir, traçabilité du produit</td><td>Le miel vient de l'Essonne, la menthe poivrée de Milly-la-Forêt…</td></tr>
+    <tr><td>Fabrication artisanale</td><td>Signe de qualité des saveurs</td><td>Atelier dans la ferme de famille à Crespières, production de 3 000 biscuits par jour</td></tr>
+    <tr><td>Sablé décliné en plusieurs parfums (coquelicot, miel de tilleul, de châtaignier, safran…)</td><td>Parfums originaux qui répondent à la demande des consommateurs</td><td>Sondage national : 40 % des sondés veulent des biscuits avec une épice originale (doc 6)</td></tr>
+  </table>
+  <p style="margin-top:8px;color:var(--muted)">Tout argument cohérent est accepté. Tu peux aussi utiliser les chiffres du doc 3 (made in France).</p>
+</section>
+
+<!-- ========== 7. JUSTIFICATION ========== -->
+<section class="panel" id="p-justif">
+  <h2>7. Justifier le choix des fondateurs (question 1.4)</h2>
+  <p class="lead">1 point. La consigne : justifier le choix « en termes d'offre et de valeur » fait par les fondateurs pour s'implanter sur ce marché.</p>
+  <div class="grid2">
+    <div class="card" style="border-top:4px solid var(--green)"><span class="tag t-off">Leur offre</span><p style="margin-top:8px">Des biscuits (sablés) 100 % d'Île-de-France, faits en atelier, en plusieurs parfums originaux.</p></div>
+    <div class="card" style="border-top:4px solid var(--blue)"><span class="tag t-dem">Leur valeur</span><p style="margin-top:8px">La proximité, la transparence et la découverte du terroir (doc 1 et texte d'introduction).</p></div>
+  </div>
+  <h3>Ce que le correcteur attend (1 point)</h3>
+  <table>
+    <tr><th>Idée</th><th>Point</th><th>Où la trouver ?</th></tr>
+    <tr><td>Le marché est <b>en croissance depuis 2012</b> (+ 3,16 %)</td><td>0,5</td><td>Ta réponse à la question 1.2</td></tr>
+    <tr><td>Le marché est <b>concurrentiel</b>, mais la tendance « made in France » est <b>favorable</b> aux Deux Gourmands</td><td>0,5</td><td>Doc 5 (nombreux acteurs) et doc 3 (made in France)</td></tr>
+  </table>
+  <div class="callout green" style="margin-top:12px"><b>Exemple de réponse :</b> « Les fondateurs ont choisi un marché en croissance (+ 3,16 % de chiffre d'affaires entre 2012 et 2013). Il est très concurrentiel, mais les Français sont attachés au made in France (77 % acceptent de payer plus cher un produit français). L'offre 100 % locale des Deux Gourmands et leurs valeurs de proximité et de transparence répondent à cette attente. »</div>
+  <h3>Quelle réponse justifie le mieux le choix ?</h3>
+  <div id="jq"></div>
+  <div class="fb" id="jf"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ---------- ONGLETS ---------- */
+const TABS = [["comprendre","1. Comprendre"],["tri","2. Marché ou entreprise ?"],["modele","3. Note modèle"],["manote","4. Je corrige ma note"],["taux","5. Taux d'évolution"],["cap","6. Arguments"],["justif","7. Justification"]];
+const tabsEl = $("#tabs");
+TABS.forEach(([id,label],i)=>{
+  const b=document.createElement("button"); b.textContent=label; b.dataset.id=id;
+  b.addEventListener("click",()=>show(id)); tabsEl.appendChild(b);
+});
+function show(id){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+id));
+  tabsEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  window.scrollTo({top:0});
+}
+show("comprendre");
+
+/* ---------- 1. AVANT / APRES ---------- */
+(function(){
+  const box=$("#baBox"); let fixed=false;
+  const before=`<p><span class="tag t-ent">Exemple de copie (inventé pour l'exercice)</span></p><p style="background:var(--red-bg);padding:10px;border-radius:8px">Les Deux Gourmands est une entreprise créée en 2012 par Louis Bataille et Guillaume Caffin. Ils fabriquent plus de 3 000 biscuits par jour dans la ferme de famille à Crespières et ils sont présents dans plus de 50 points de vente.</p><p><b>Problème :</b> chaque phrase parle de l'entreprise. Zéro point sur le marché.</p>`;
+  const after=`<p><span class="tag t-off">Version corrigée : on parle du marché</span></p><p style="background:var(--green-bg);padding:10px;border-radius:8px">Le marché français des biscuits et gâteaux représente 458 700 tonnes en 2013 et 2 025 millions d'euros de chiffre d'affaires (doc 4). Il est distribué à 90 % en grandes surfaces et à 10 % dans les boulangeries, les détaillants spécialisés et les stations-service (doc 4).</p><p><b>Ce qui a changé :</b> le sujet des phrases est « le marché », avec des chiffres, des années et un document.</p>`;
+  function draw(){ box.innerHTML=(fixed?after:before); $("#beforeAfter").textContent=fixed?"← Revenir à la copie":"Corriger l'exemple →"; }
+  $("#beforeAfter").addEventListener("click",()=>{fixed=!fixed;draw();}); draw();
+})();
+
+/* ---------- 1. DOCUMENTS ---------- */
+const DOCS=[
+ {n:1,t:"Leurs biscuits sont made in Île-de-France",k:"ent",use:"Article sur les fondateurs : leur histoire, l'atelier de Crespières, les 100 000 € investis, les ingrédients franciliens.",go:"Ne va <b>pas</b> dans la note 1.1. Il sert pour les <b>preuves de la question 1.3</b> et pour la justification 1.4."},
+ {n:2,t:"Nos producteurs de biscuits",k:"ent",use:"Carte des producteurs et liste des parfums des Deux Gourmands (coquelicot, miel de tilleul, chocolat, safran, miel de châtaignier, farine d'épeautre).",go:"Ne va <b>pas</b> dans la note 1.1. Il sert pour l'<b>argument sur les parfums (1.3)</b>."},
+ {n:3,t:"Le succès du made in France",k:"dem",use:"Sondage : plus des deux tiers des Français sont prêts à payer plus cher un produit fabriqué en France ; 77 % jugent le critère important ; surcoût accepté de 5 à 10 %.",go:"<b>B. La demande</b> (attente des consommateurs). Utile aussi pour la <b>justification 1.4</b>."},
+ {n:4,t:"Les chiffres clés de 2013",k:"mix",use:"Chiffre d'affaires et tonnage (2013, 2012, 2008), circuits de distribution, unités de production et salariés, consommation par habitant, répartition par famille de produits (33 % / 4 % / 35 % / 28 %).",go:"Le document <b>le plus riche</b>. <b>A. L'offre</b> : CA, production, répartition, distribution, nombre de salariés. <b>B. La demande</b> : consommation par habitant (8,39 kg). Il sert aussi pour le taux d'évolution (1.2)."},
+ {n:5,t:"La France des biscuits et gâteaux en 2013",k:"off",use:"Liste des acteurs : marques d'entreprises leaders, regroupements de PME, PME régionales, marques de distributeurs.",go:"<b>A. L'offre</b> : qui se partage le marché ?"},
+ {n:6,t:"Le biscuit ou gâteau idéal des Français",k:"dem",use:"Sondage : moelleux, chocolat, forme carrée ou rectangulaire, épice originale, sachets individuels (59 %), attachement aux spécialités régionales (64 %).",go:"<b>B. La demande</b> (attentes). Sert aussi de <b>preuve en 1.3</b> (40 % veulent une épice originale)."},
+ {n:7,t:"Le goûter : une pause plaisir et équilibrée",k:"dem",use:"Habitudes de consommation : 85 % des enfants goûtent régulièrement, entre 16 h 30 et 17 h pour 40 % d'entre eux ; adultes : 25,3 g par jour, 39 % des moments de consommation au goûter.",go:"<b>B. La demande</b> (habitudes de consommation)."}
+];
+const KT={ent:["t-ent","Entreprise"],off:["t-off","Offre"],dem:["t-dem","Demande"],mix:["t-mix","Offre + demande"]};
+const docsEl=$("#docs");
+DOCS.forEach(d=>{
+  const b=document.createElement("button"); b.className="doc";
+  b.innerHTML=`<b>Document ${d.n}</b><small>${esc(d.t)}</small><span class="tag ${KT[d.k][0]}">${KT[d.k][1]}</span>`;
+  b.addEventListener("click",()=>{
+    docsEl.querySelectorAll(".doc").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    $("#docDetail").innerHTML=`<p><b>Document ${d.n} : ${esc(d.t)}</b> <span class="tag ${KT[d.k][0]}">${KT[d.k][1]}</span></p><p><b>Ce qu'il contient :</b> ${d.use}</p><p><b>À quoi il sert :</b> ${d.go}</p>`;
+  });
+  docsEl.appendChild(b);
+});
+
+/* ---------- 2. TRI ---------- */
+const TRI=[
+ {t:"Mondelez International (LU) et United Biscuits (BN, Delacre) font partie des entreprises leaders du marché.",a:"off",why:"Ce sont des fabricants qui proposent des biscuits : c'est l'<b>offre</b>. Les acteurs du marché sont dans le doc 5."},
+ {t:"90 % des biscuits sont vendus en grandes surfaces.",a:"off",why:"La distribution, c'est le chemin que prennent les produits des fabricants vers les clients : c'est l'<b>offre</b> (doc 4)."},
+ {t:"Le chiffre d'affaires du secteur de la biscuiterie est de 2 025 millions d'euros en 2013.",a:"off",why:"C'est ce que vendent <b>toutes</b> les entreprises du secteur : l'<b>offre</b>. Attention : ce n'est pas le chiffre d'affaires des Deux Gourmands."},
+ {t:"L'industrie française de la biscuiterie compte plus de 100 unités de production et emploie 12 850 salariés.",a:"off",why:"On décrit les fabricants de tout le secteur : c'est l'<b>offre</b> (doc 4)."},
+ {t:"Un Français consomme en moyenne 8,39 kg de biscuits et gâteaux par an.",a:"dem",why:"On parle de ce que <b>consomment les clients</b> : c'est la <b>demande</b> (doc 4)."},
+ {t:"85 % des enfants goûtent régulièrement, au moins 4 fois par semaine.",a:"dem",why:"C'est une habitude des consommateurs : la <b>demande</b> (doc 7)."},
+ {t:"59 % des sondés préfèrent leurs biscuits en sachets individuels.",a:"dem",why:"C'est une <b>attente des consommateurs</b> : la <b>demande</b> (doc 6)."},
+ {t:"77 % des Français jugent la fabrication française assez importante pour payer plus cher un produit.",a:"dem",why:"C'est ce que <b>veulent</b> les consommateurs : la <b>demande</b> (doc 3)."},
+ {t:"Les Deux Gourmands produisent plus de 3 000 biscuits par jour.",a:"ent",why:"Le sujet de la phrase est <b>une seule entreprise</b>. Cette information est utile pour une preuve en 1.3, mais pas dans la note sur le marché."},
+ {t:"Louis Bataille et Guillaume Caffin ont investi environ 100 000 € dans leur atelier.",a:"ent",why:"On parle des <b>fondateurs</b> et de <b>leur</b> entreprise : ce n'est pas le marché."},
+ {t:"Les biscuits Les Deux Gourmands sont vendus dans plus de 50 points de vente (épiceries fines, Galeries Lafayette, BHV…).",a:"ent",why:"Attention au piège : ça parle de distribution, mais c'est <b>leur</b> distribution, pas celle du marché. Pour le marché, on cite les 90 % en grandes surfaces."},
+ {t:"Les Deux Gourmands fabriquent leurs biscuits avec des ingrédients 100 % franciliens (miel du Gâtinais, menthe de Milly-la-Forêt…).",a:"ent",why:"C'est une <b>caractéristique de leur produit</b> : utile pour l'argumentaire (1.3), pas pour l'analyse du marché."}
+];
+const LBL={off:"Offre",dem:"Demande",ent:"Entreprise (hors note)"};
+function why2(ch,ok,own){
+  if(ch===ok) return "";
+  if(ok==="ent") return "Regarde le <b>sujet de la phrase</b> : c'est Les Deux Gourmands, pas le marché. ";
+  if(ch==="ent") return "Cette phrase parle de <b>tout le marché</b> (tous les fabricants ou tous les consommateurs), pas d'une seule entreprise. ";
+  return "<b>Offre</b> = ce que proposent les fabricants (acteurs, produits, chiffre d'affaires, distribution). <b>Demande</b> = ce que font et veulent les consommateurs. ";
+}
+let triDone=0, triOk=0;
+function triInit(){
+  triDone=0; triOk=0; $("#triScore").textContent="";
+  const list=$("#triList"); list.innerHTML="";
+  shuffle(TRI).forEach(it=>{
+    const c=document.createElement("div"); c.className="qcard";
+    c.innerHTML=`<div class="txt">« ${esc(it.t)} »</div><div class="choices"></div><div class="fb"></div>`;
+    const ch=c.querySelector(".choices"), fb=c.querySelector(".fb");
+    ["off","dem","ent"].forEach(k=>{
+      const b=document.createElement("button"); b.textContent=LBL[k]; b.dataset.k=k;
+      b.addEventListener("click",()=>{
+        ch.querySelectorAll("button").forEach(x=>{x.disabled=true; if(x.dataset.k===it.a)x.classList.add("ok");});
+        const good=k===it.a; if(!good) b.classList.add("ko");
+        fb.className="fb show "+(good?"good":"bad");
+        fb.innerHTML=(good?"<b>Bien vu.</b> ":"<b>Pas tout à fait.</b> La bonne réponse est « "+LBL[it.a]+" ». "+why2(k,it.a))+it.why;
+        triDone++; if(good)triOk++;
+        $("#triScore").textContent=triOk+" / "+TRI.length+" bonnes réponses"+(triDone<TRI.length?" ("+(TRI.length-triDone)+" restantes)":" — terminé");
+      });
+      ch.appendChild(b);
+    });
+    list.appendChild(c);
+  });
+}
+$("#triReset").addEventListener("click",triInit); triInit();
+
+/* ---------- 3. MODELE ---------- */
+const NOTE=[
+ {h:null,k:"int",s:[
+  {t:"Le marché français des biscuits et gâteaux représente 458 700 tonnes en 2013.",d:"doc 4",why:"Une introduction qui <b>nomme le marché</b> et donne tout de suite un ordre de grandeur chiffré."},
+  {t:"Cette note présente d'abord l'offre, c'est-à-dire les entreprises et leurs produits, puis la demande, c'est-à-dire les consommateurs et leurs attentes.",d:"annonce du plan",why:"La phrase d'annonce du plan : le correcteur sait où il va. Elle rapporte des points de <b>structure</b>."}
+ ]},
+ {h:"A. L'offre sur ce marché",k:"off",s:[
+  {t:"En 2013, le chiffre d'affaires du secteur atteint 2 025 millions d'euros, en hausse de 3,16 % par rapport à 2012, mais il reste inférieur de 15,62 % à celui de 2008.",d:"doc 4 + calcul 1.2",why:"<b>Idée 1 (1 point)</b> : évolution du CA. Les deux taux viennent de la question 1.2 : on réutilise ses calculs."},
+  {t:"La production en volume progresse aussi de 2,3 % entre 2012 et 2013 (soit 10 300 tonnes de plus), alors qu'elle est presque stable par rapport à 2008 (− 0,6 %).",d:"doc 4",why:"Toujours dans l'idée 1 : on compare <b>plusieurs années</b> et on donne l'évolution en pourcentage <b>et</b> en tonnes."}
+ ]},
+ {h:null,k:"off",s:[
+  {t:"Les ventes se répartissent entre les biscuits pâtissiers chocolatés et assortiments (35 %), les biscuits secs et goûters (33 %), les gâteaux moelleux et pain d'épices (28 %) et les biscuits aux œufs et gaufrettes (4 %).",d:"doc 4 (suite)",why:"<b>Idée 2 (1 point)</b> : volume du marché et sa <b>répartition par famille de produits</b>. Les 4 pourcentages font bien 100 %."}
+ ]},
+ {h:null,k:"off",s:[
+  {t:"Plusieurs types d'acteurs se partagent ce marché : des marques d'entreprises leaders (Mondelez International avec LU, United Biscuits avec BN et Delacre, Goûters Magiques), des regroupements de PME de taille significative (Saint-Michel, Jacquet-Brossard, Biscuiterie Bouvard), des PME régionales (Biscuiterie de l'Abbaye, Alpes Biscuits…) et des marques de distributeurs.",d:"doc 5",why:"<b>Idée 3 (1 point)</b> : <b>qui</b> propose les produits. On classe les acteurs en catégories et on donne des noms pour prouver qu'on a lu le document."}
+ ]},
+ {h:null,k:"off",s:[
+  {t:"Les produits sont vendus à 90 % en grandes surfaces : dans ces magasins, les supermarchés représentent 47,5 %, les hypermarchés 34,3 % et le hard-discount 18,2 %. Les 10 % restants passent par les boulangeries, les détaillants spécialisés, les stations-service ou les kiosques.",d:"doc 4",why:"<b>Idée 4 (1 point)</b> : les <b>circuits de distribution</b>. Les trois pourcentages font 100 % : ils se répartissent à l'intérieur des grandes surfaces."},
+  {t:"L'industrie française de la biscuiterie compte plus de 100 unités de production et emploie 12 850 salariés.",d:"doc 4",why:"Un chiffre en plus sur la taille de l'<b>industrie</b> (tous les fabricants), toujours dans l'offre."}
+ ]},
+ {h:"B. La demande sur ce marché",k:"dem",s:[
+  {t:"Chaque Français consomme en moyenne 8,39 kg de biscuits et gâteaux par an, soit 6,66 kg de biscuits et 1,73 kg de gâteaux. Les biscuits secs et goûters représentent presque la moitié (48 %) des biscuits consommés.",d:"doc 4",why:"<b>Idée 5 (1 point)</b> : <b>combien</b> consomment les clients. On parle de « chaque Français » : le sujet est bien la demande."}
+ ]},
+ {h:null,k:"dem",s:[
+  {t:"Le goûter reste un moment privilégié : 85 % des enfants goûtent régulièrement, avec au moins 4 goûters par semaine, et pour 40 % d'entre eux entre 16 h 30 et 17 h.",d:"doc 7",why:"<b>Idée 6 (1 point)</b> : <b>quand et comment</b> les clients consomment (habitudes)."},
+  {t:"Chez les adultes, le goûter représente 39 % des moments de consommation, avec 25,3 g de biscuits par jour en moyenne, soit l'équivalent d'une madeleine.",d:"doc 7",why:"On complète avec les adultes : la demande ne concerne pas que les enfants."}
+ ]},
+ {h:null,k:"dem",s:[
+  {t:"Les attentes des consommateurs sont précises : le biscuit idéal est moelleux et au chocolat, de forme carrée ou rectangulaire, et 59 % des sondés le préfèrent en sachets individuels.",d:"doc 6",why:"<b>Idée 7 (2 points, à l'appréciation du correcteur)</b> : les <b>attentes</b>. Plus tu donnes d'attentes différentes avec leur chiffre, mieux c'est."},
+  {t:"Près de 40 % aimeraient goûter une épice originale et 64 % sont attachés aux spécialités de leur région.",d:"doc 6",why:"Deux attentes de plus, chacune avec son pourcentage."},
+  {t:"Le made in France est aussi un critère favorable : 77 % des Français jugent la fabrication française assez importante pour payer plus cher, avec un surcoût de 5 à 10 % au maximum.",d:"doc 3",why:"Une attente liée au <b>prix</b>. Ce chiffre est aussi utile en 1.4 pour justifier le choix des fondateurs."}
+ ]}
+];
+(function(){
+  const box=$("#note"); const panel=$("#notePanel");
+  NOTE.forEach(g=>{
+    if(g.h){ const h=document.createElement("h4"); h.textContent=g.h; box.appendChild(h); }
+    const p=document.createElement("p"); p.className="para";
+    g.s.forEach((s,i)=>{
+      const b=document.createElement("button"); b.className="snt k-"+g.k; b.textContent=withSrc(s);
+      b.addEventListener("click",()=>{
+        box.querySelectorAll(".snt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+        const lab={int:["t-int","Introduction"],off:["t-off","Offre"],dem:["t-dem","Demande"]}[g.k];
+        panel.innerHTML=`<p><span class="tag ${lab[0]}">${lab[1]}</span> <span class="tag t-mix">Source : ${esc(s.d)}</span></p><p style="margin:0">${s.why}</p>`;
+      });
+      p.appendChild(b); if(i<g.s.length-1) p.appendChild(document.createTextNode(" "));
+    });
+    box.appendChild(p);
+  });
+  $("#annotOn").addEventListener("change",e=>box.classList.toggle("annot",e.target.checked));
+})();
+function withSrc(s){ const m=/^doc (\d)/.exec(s.d); return m? s.t.replace(/\.$/," (doc "+m[1]+")."): s.t; }
+function modelText(){
+  let out=[];
+  NOTE.forEach(g=>{ if(g.h) out.push(g.h); out.push(g.s.map(withSrc).join(" ")); });
+  return out.join("\n\n");
+}
+
+/* ---------- 4. ANALYSEUR ---------- */
+const norm = s => s.replace(/[  ]/g," ").toLowerCase();
+const N=(re,t)=>re.test(t);
+const BLOCKS=[
+ {g:"s",id:"s1",max:1,label:"Ma note est structurée",sub:"Une introduction, un titre « A. L'offre » et un titre « B. La demande », des paragraphes séparés.",det:(t,raw,ctx)=>ctx.hasOffre&&ctx.hasDem&&ctx.hasIntro,
+  corr:"Il fallait : une introduction de 1 ou 2 phrases, puis le titre <b>A. L'offre sur ce marché</b> et le titre <b>B. La demande sur ce marché</b>, avec un paragraphe par idée. Regarde l'onglet 3 pour un exemple."},
+ {g:"s",id:"s2",max:1,label:"Phrases rédigées, orthographe relue, sources citées",sub:"Je repère seulement les sources citées, du type « (doc 4) ». L'orthographe et les phrases complètes : relis-toi toi-même.",det:(t,raw,ctx)=>ctx.docs>=3,
+  corr:"Le corrigé donne 2 points pour la structure <b>et</b> l'orthographe. Relis ta note à voix haute et cite le document après chaque information."},
+ {g:"o",id:"o1",max:1,label:"Évolution du chiffre d'affaires et de la production",sub:"2012/2013 et comparaison avec 2008, avec des pourcentages.",
+  det:(t)=>/chiffre d.?affaires|\bca\b|production/.test(t)&&/\d+[,.]\d+\s?%/.test(t)&&/2012|2013|2008/.test(t),
+  corr:"« Le chiffre d'affaires est en hausse entre 2012 et 2013 (+ 3,16 %) mais reste inférieur à 2008 (− 15,62 %). La production en volume progresse de 2,3 % (10 300 tonnes de plus) » (doc 4)."},
+ {g:"o",id:"o2",max:1,label:"Volume du marché et répartition par familles de produits",sub:"458 700 tonnes et les pourcentages 33 %, 4 %, 35 %, 28 %.",
+  det:(t)=>/458[\s.]?7/.test(t)&&((t.match(/\b(33|35|28|4)\s?%/g)||[]).length>=2),
+  corr:"« Le marché représente 458 700 tonnes en 2013 : biscuits secs et goûters (33 %), biscuits aux œufs et gaufrettes (4 %), biscuits pâtissiers chocolatés et assortiments (35 %), gâteaux moelleux et pain d'épices (28 %) » (doc 4)."},
+ {g:"o",id:"o3",max:1,label:"Les acteurs du marché",sub:"Leaders, regroupements de PME, PME régionales, marques de distributeurs, avec des exemples.",
+  det:(t)=>{let n=0; if(/mondelez|\blu\b|united biscuits|delacre|\bbn\b|go[uû]ters magiques/.test(t))n++; if(/pme|saint-michel|jacquet|bouvard|abbaye|alpes biscuits|biscuiteries?/.test(t))n++; if(/marques? de distributeurs?|\bmdd\b|marques? distributeurs?/.test(t))n++; if(/leaders?/.test(t))n+=0; return n>=2;},
+  corr:"« Plusieurs types d'acteurs : des marques leaders (Mondelez-LU, United Biscuits-BN et Delacre, Goûters Magiques), des regroupements de PME (Saint-Michel, Jacquet-Brossard…), des PME régionales et des marques de distributeurs » (doc 5)."},
+ {g:"o",id:"o4",max:1,label:"Les circuits de distribution",sub:"90 % en grandes surfaces, 10 % en boulangeries, détaillants spécialisés, etc.",
+  det:(t)=>/grandes? surfaces|supermarch|hypermarch|hard.?discount/.test(t)&&/90\s?%|47[,.]5|34[,.]3|18[,.]2|10\s?%|boulangeri/.test(t),
+  corr:"« Le marché est distribué à 90 % en grandes surfaces (supermarchés 47,5 %, hypermarchés 34,3 %, hard-discount 18,2 %) et à 10 % en boulangeries, détaillants spécialisés, stations-service… ». On peut ajouter : plus de 100 unités de production et 12 850 salariés (doc 4)."},
+ {g:"d",id:"d1",max:1,label:"La consommation par habitant",sub:"8,39 kg par an, dont 6,66 kg de biscuits et 1,73 kg de gâteaux.",
+  det:(t)=>/8[,.]39|6[,.]66|1[,.]73/.test(t),
+  corr:"« Chaque Français consomme en moyenne 8,39 kg par an (6,66 kg de biscuits et 1,73 kg de gâteaux). Les biscuits secs et goûters représentent presque la moitié (48 %) des biscuits » (doc 4)."},
+ {g:"d",id:"d2",max:1,label:"Le goûter",sub:"85 % des enfants, 16 h 30 – 17 h, habitudes des adultes.",
+  det:(t)=>/go[uû]ter/.test(t)&&/85\s?%|16\s?h\s?30|25[,.]3|39\s?%|45\s?%|40\s?%/.test(t),
+  corr:"« Le goûter garde sa place privilégiée : 85 % des enfants goûtent régulièrement (au moins 4 fois par semaine), pour 40 % d'entre eux entre 16 h 30 et 17 h » (doc 7)."},
+ {g:"d",id:"d3",max:2,label:"Les attentes des consommateurs",sub:"Au moins 2 attentes différentes, chacune avec son chiffre.",
+  det:(t)=>{const R=[/moelleu/,/chocolat/,/carr[ée]|rectangul/,/[ée]pices?/,/sachets?/,/64\s?%|r[ée]gion|patrimoine/,/made in france|fabriqu[ée]e? en france|payer plus cher|77\s?%/,/qualit[ée].{0,25}prix/]; return R.filter(r=>r.test(t)).length;},
+  corr:"Par exemple : biscuit idéal moelleux et au chocolat, carré ou rectangulaire ; 59 % préfèrent les sachets individuels ; près de 40 % veulent une épice originale ; 64 % sont attachés aux spécialités régionales (doc 6) ; 77 % acceptent de payer plus cher le made in France (doc 3)."}
+];
+const GL={s:["Structure et orthographe","var(--amber-bg)","var(--amber-dk)"],o:["A. L'offre","var(--green-bg)","var(--green-dk)"],d:["B. La demande","var(--blue-bg)","var(--blue-dk)"]};
+function ctxOf(raw){
+  const lines=raw.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  const isHead=(l,w)=>l.length<70&&new RegExp(w,"i").test(l);
+  const iO=lines.findIndex(l=>isHead(l,"offre")), iD=lines.findIndex(l=>isHead(l,"demande"));
+  let hasIntro=false;
+  if(iO>0){ const before=lines.slice(0,iO).join(" "); hasIntro=before.split(/\s+/).length>=8; }
+  const docs=(norm(raw).match(/\(?\s*doc(?:ument)?s?\.?\s?\d/g)||[]).length;
+  return {hasOffre:iO>=0,hasDem:iD>=0&&iD>iO,hasIntro,lines,docs};
+}
+let lastVals={};
+function analyse(){
+  const raw=$("#myNote").value; if(!raw.trim()){ alert("Colle d'abord ta note dans la zone de texte."); return; }
+  const t=norm(raw), ctx=ctxOf(raw);
+  $("#analysis").style.display="block";
+  const words=(raw.trim().match(/\S+/g)||[]).length;
+  const nums=(raw.match(/\d+(?:[  .,]\d+)*/g)||[]).length;
+  const docs=(t.match(/\(?\s*doc(?:ument)?s?\.?\s?\d/g)||[]).length;
+  const entRe=/deux gourmands|bataille|caffin|crespi[eè]res|essec|notre entreprise|louis |guillaume /g;
+  const ents=(t.match(entRe)||[]).length;
+  const stat=(v,l,cls)=>`<div class="stat ${cls||""}"><b>${v}</b><span>${l}</span></div>`;
+  $("#stats").innerHTML=
+    stat(words,"mots (une trentaine de lignes ≈ 300 à 450 mots)",words>=250&&words<=500?"good":"")+
+    stat(ctx.hasOffre&&ctx.hasDem?"Oui":"Non","titres A. L'offre et B. La demande",ctx.hasOffre&&ctx.hasDem?"good":"warn")+
+    stat(nums,"chiffres cités (vise 12 ou plus)",nums>=12?"good":(nums<6?"warn":""))+
+    stat(docs,"documents cités, ex. « (doc 4) »",docs>=4?"good":(docs===0?"warn":""))+
+    stat(ents,"mots sur l'entreprise",ents===0?"good":"warn");
+  $("#warnEnt").innerHTML=ents>0?`<div class="callout red"><b>Attention : tu parles de l'entreprise (${ents} fois).</b> Rappel : la note 1.1 analyse le <u>marché</u>, pas Les Deux Gourmands. Repère les mots en rouge dans ta note ci-dessous et remplace-les par des informations sur <i>tous</i> les fabricants (offre) ou <i>tous</i> les consommateurs (demande). Va faire l'exercice « 2. Entreprise, offre ou demande ? ».</div>`:`<div class="callout green">Aucun mot sur l'entreprise : tu as bien parlé du marché.</div>`;
+  // aperçu surligné
+  let h=esc(raw);
+  h=h.replace(/(\(\s*doc(?:ument)?s?\.?\s?\d[^)]*\))/gi,"\u0001$1\u0002");
+  h=h.replace(/(deux gourmands|bataille|caffin|crespi[eè]res|essec|notre entreprise|louis |guillaume )/gi,'<mark class="ent">$1</mark>');
+  h=h.replace(/(\d+(?:[  .,]\d+)*(?:\s?%)?)/g,(m)=>/^\d/.test(m)?'<mark class="num">'+m+'</mark>':m);
+  h=h.replace(/\u0001/g,'<mark class="src">').replace(/\u0002/g,"</mark>");
+  $("#preview").innerHTML=h;
+  // grille
+  lastVals={};
+  const box=$("#gridBox"); box.innerHTML="";
+  let curG="";
+  BLOCKS.forEach(b=>{
+    if(b.g!==curG){ curG=b.g; const d=document.createElement("div"); d.className="grp"; d.style.background=GL[b.g][1]; d.style.color=GL[b.g][2]; d.textContent=GL[b.g][0]; box.appendChild(d); }
+    let found; const d=b.det?b.det(t,raw,ctx):null;
+    if(b.max===2) found=d===null?0:Math.min(2,d>=2?2:d>=1?1:0); else found=d?1:0;
+    lastVals[b.id]=found;
+    const row=document.createElement("div"); row.className="grid-row";
+    const lab=document.createElement("div"); lab.className="lab";
+    const au=b.det?`<span class="auto ${found?"y":"n"}">${found?"repéré":"non repéré"}</span>`:`<span class="auto n">à vérifier toi-même</span>`;
+    lab.innerHTML=`<b>${esc(b.label)}</b> (${b.max} pt${b.max>1?"s":""}) ${au}<small>${esc(b.sub)}</small><details style="margin:6px 0 0"><summary>Ce qu'il fallait écrire</summary><div>${b.corr}</div></details>`;
+    let ctl;
+    if(b.max===2){ ctl=document.createElement("select"); [0,1,2].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v+" pt"+(v>1?"s":"");ctl.appendChild(o);}); ctl.value=found; }
+    else { ctl=document.createElement("input"); ctl.type="checkbox"; ctl.checked=!!found; ctl.setAttribute("aria-label",b.label); }
+    ctl.dataset.id=b.id; ctl.addEventListener("change",totalIt);
+    row.appendChild(lab); row.appendChild(ctl); box.appendChild(row);
+  });
+  totalIt();
+  $("#analysis").scrollIntoView({behavior:"smooth"});
+}
+function totalIt(){
+  let tot=0, miss=[];
+  document.querySelectorAll("#gridBox [data-id]").forEach(c=>{
+    const b=BLOCKS.find(x=>x.id===c.dataset.id);
+    const v=c.type==="checkbox"?(c.checked?1:0):parseInt(c.value,10);
+    tot+=v; if(v<b.max) miss.push(b.label);
+  });
+  $("#total").textContent=tot;
+  const l=$("#lvl");
+  let msg,bg,col;
+  if(tot>=9){msg="Très satisfaisant : ta note est solide.";bg="var(--green-bg)";col="var(--green-dk)";}
+  else if(tot>=7){msg="Satisfaisant : il te manque peu de choses.";bg="var(--blue-bg)";col="var(--blue-dk)";}
+  else if(tot>=5){msg="Insatisfaisant : plusieurs idées manquent.";bg="var(--amber-bg)";col="var(--amber-dk)";}
+  else {msg="Très insatisfaisant : reprends l'onglet 1 et l'onglet 3, puis réécris ta note.";bg="var(--red-bg)";col="var(--red-dk)";}
+  l.style.background=bg; l.style.color=col;
+  l.innerHTML=msg+(miss.length?`<div style="font-weight:400;margin-top:6px">À retravailler : ${miss.map(esc).join(" · ")}</div>`:"");
+}
+$("#goAnalyse").addEventListener("click",analyse);
+$("#fillModel").addEventListener("click",()=>{ $("#myNote").value=modelText(); analyse(); });
+
+/* ---------- 5. TAUX ---------- */
+function parseNum(s){ s=String(s).replace(/[−–—]/g,"-").replace(/[%\s  ]/g,"").replace(",","."); if(s===""||s==="-"||s==="+") return NaN; return Number(s); }
+const near=(a,b,tol)=>Math.abs(a-b)<=tol;
+const CASES=[
+ {id:"1",VD:1963,VA:2025,good:3.16,err:[
+   [3.06,"Tu as divisé par 2 025 (la valeur d'arrivée). On divise <b>toujours par la valeur de départ</b> : ici 2012, donc 1 963."],
+   [62,"Tu as calculé l'écart (2 025 − 1 963 = 62) mais tu ne l'as pas divisé par 1 963, ni multiplié par 100."],
+   [0.0316,"Tu as bien divisé, mais il manque le × 100 pour obtenir un pourcentage."],
+   [103.16,"103,16, c'est le coefficient multiplicateur en pourcentage. Pour le taux d'évolution, retire 100 : 103,16 − 100 = 3,16."],
+   [-3.16,"Le signe est faux : le chiffre d'affaires est <b>passé de 1 963 à 2 025</b>, c'est donc une <b>hausse</b>."],
+   [1.0316,"1,0316, c'est le coefficient multiplicateur. Pour le taux : (1,0316 − 1) × 100 = 3,16 %."]
+ ]},
+ {id:"2",VD:2400,VA:2025,good:-15.62,err:[
+   [-18.52,"Tu as divisé par 2 025 (la valeur d'arrivée) : (2 025 − 2 400) ÷ 2 025. On divise <b>toujours par la valeur de départ</b> : ici 2008, donc 2 400."],
+   [18.52,"Deux erreurs : tu as divisé par 2 025 au lieu de 2 400, et le signe est faux (c'est une baisse)."],
+   [15.62,"Le chiffre est bon mais il manque le signe « − » : de 2 400 à 2 025, le chiffre d'affaires a <b>baissé</b>. Écris − 15,62 %."],
+   [-375,"Tu as calculé l'écart (2 025 − 2 400 = − 375) mais tu ne l'as pas divisé par 2 400, ni multiplié par 100."],
+   [-0.1562,"Tu as bien divisé, mais il manque le × 100 pour obtenir un pourcentage."],
+   [84.38,"84,38, c'est le coefficient multiplicateur en pourcentage (2 025 ÷ 2 400 × 100). Retire 100 : 84,38 − 100 = − 15,62."],
+   [0.8438,"0,8438, c'est le coefficient multiplicateur. Pour le taux : (0,8438 − 1) × 100 = − 15,62 %."]
+ ]}
+];
+function judge(c,raw){
+  if(String(raw).trim()==="") return {cls:"bad",html:"Tu n'as rien écrit."};
+  const x=parseNum(raw); if(isNaN(x)) return {cls:"bad",html:"Je ne comprends pas ce que tu as écrit. Écris un nombre, par exemple 3,16."};
+  if(near(x,c.good,0.0051)) return {cls:"good",html:"<b>Bravo.</b> "+(c.good>0?"C'est une <b>hausse</b> de ":"C'est une <b>baisse</b> de ")+Math.abs(c.good).toFixed(2).replace(".",",")+" %."};
+  for(const [v,m] of c.err) if(near(x,v,Math.max(0.0051,Math.abs(v)*0.0005))) return {cls:"bad",html:"<b>Pas encore.</b> "+m};
+  if(near(x,c.good,0.06)) return {cls:"bad",html:"<b>Presque.</b> Il faut arrondir à <b>2 chiffres après la virgule</b> comme l'indique la consigne."};
+  if(Math.sign(x)!==Math.sign(c.good)&&near(Math.abs(x),Math.abs(c.good),0.06)) return {cls:"bad",html:"<b>Vérifie le signe</b> : hausse = positif, baisse = négatif."};
+  return {cls:"bad",html:"<b>Ce n'est pas le bon résultat.</b> Reprends : (valeur d'arrivée − valeur de départ) ÷ valeur de départ × 100. Ici départ = "+c.VD.toLocaleString("fr-FR")+" et arrivée = "+c.VA.toLocaleString("fr-FR")+"."};
+}
+$("#checkTaux").addEventListener("click",()=>{
+  CASES.forEach(c=>{ const r=judge(c,$("#t"+c.id).value); const f=$("#f"+c.id); f.className="fb show "+r.cls; f.innerHTML=r.html; });
+});
+$("#showSteps").addEventListener("click",()=>{ const s=$("#steps"); s.style.display=s.style.display==="none"?"block":"none"; });
+
+/* ---------- 6. CAP ---------- */
+const CAP=[
+ {t:"Biscuits 100 % français",a:"C",why:"C'est un <b>fait sur le produit</b>, sans dire ce que ça apporte au client."},
+ {t:"Produits de terroir, traçabilité du produit",a:"A",why:"On dit ce que ça <b>apporte au client</b> : il sait d'où vient ce qu'il achète."},
+ {t:"Le miel vient de l'Essonne, la menthe poivrée de Milly-la-Forêt…",a:"P",why:"Ce sont des <b>faits vérifiables</b> (lieux précis) qui prouvent le 100 % français."},
+ {t:"Fabrication artisanale",a:"C",why:"C'est la <b>manière dont le produit est fait</b> : une caractéristique."},
+ {t:"Signe de qualité des saveurs",a:"A",why:"C'est ce que ça <b>apporte au client</b> : une qualité gustative."},
+ {t:"Atelier dans la ferme de famille à Crespières, production de 3 000 biscuits par jour",a:"P",why:"Un lieu et un chiffre <b>vérifiables</b> qui prouvent le caractère artisanal."},
+ {t:"Sablé décliné en plusieurs parfums (coquelicot, miel de tilleul, châtaignier, safran…)",a:"C",why:"On décrit le <b>produit</b> : sa gamme de parfums."},
+ {t:"Parfums originaux qui répondent à la demande des consommateurs",a:"A",why:"On explique en quoi c'est <b>utile pour le client</b> : ça répond à ses attentes."},
+ {t:"Sondage national : 40 % des sondés veulent des biscuits avec une épice originale (doc 6)",a:"P",why:"Un <b>chiffre sourcé</b> : c'est ce qui prouve l'avantage."}
+];
+const CN={C:"Caractéristique",A:"Avantage",P:"Preuve"};
+let capDone=0,capOk=0;
+function capInit(){
+  capDone=0;capOk=0;$("#capScore").textContent="";
+  const list=$("#capList"); list.innerHTML="";
+  shuffle(CAP).forEach(it=>{
+    const c=document.createElement("div"); c.className="qcard";
+    c.innerHTML=`<div class="txt">« ${esc(it.t)} »</div><div class="choices"></div><div class="fb"></div>`;
+    const ch=c.querySelector(".choices"), fb=c.querySelector(".fb");
+    ["C","A","P"].forEach(k=>{
+      const b=document.createElement("button"); b.textContent=CN[k]; b.dataset.k=k;
+      b.addEventListener("click",()=>{
+        ch.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.k===it.a)x.classList.add("ok");});
+        const good=k===it.a; if(!good)b.classList.add("ko");
+        let hint="";
+        if(!good){ hint={A:"Pose-toi la question : « et alors, <b>pour le client</b> ? ». Si la phrase répond, c'est un avantage. ",P:"Demande-toi : « puis-je le <b>vérifier</b> (chiffre, lieu, sondage, document) ? ». Si oui, c'est une preuve. ",C:"Demande-toi : « est-ce un <b>fait sur le produit</b>, sans bénéfice ni chiffre de preuve ? ». Si oui, c'est une caractéristique. "}[it.a]; }
+        fb.className="fb show "+(good?"good":"bad");
+        fb.innerHTML=(good?"<b>Bien vu.</b> ":"<b>Pas tout à fait :</b> c'est une <b>"+CN[it.a]+"</b>. "+hint)+it.why;
+        capDone++; if(good)capOk++;
+        $("#capScore").textContent=capOk+" / "+CAP.length+" bonnes réponses"+(capDone<CAP.length?"":" — terminé");
+      });
+      ch.appendChild(b);
+    });
+    list.appendChild(c);
+  });
+}
+$("#capReset").addEventListener("click",capInit); capInit();
+function build(){
+  const C=$("#bC").value.trim(),A=$("#bA").value.trim(),P=$("#bP").value.trim();
+  const out=$("#bOut"),chk=$("#bCheck");
+  if(!C||!A||!P){ out.className="callout amber"; out.innerHTML="Il manque encore une partie : <b>un argument sans les 3 parties vaut 0 point</b>."; chk.innerHTML=""; return; }
+  out.className="callout green";
+  const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+  out.innerHTML=`<b>Ton argument :</b><br><span class="pill p-c">C</span> Notre biscuit : ${esc(lc(C))}<br><span class="pill p-a">A</span> Pour vous : ${esc(lc(A))}<br><span class="pill p-p">P</span> La preuve : ${esc(lc(P))}`;
+  const tips=[];
+  if(!/\d|doc|sondage|ferme|atelier|essonne|milly|crespi/i.test(P)) tips.push("Ta preuve ne contient ni chiffre, ni lieu, ni source : est-elle vraiment vérifiable ?");
+  if(A.length<12) tips.push("Ton avantage est très court : dis ce que ça apporte <b>au client</b>.");
+  if(A.toLowerCase()===C.toLowerCase()) tips.push("Ton avantage répète la caractéristique : il doit dire ce que ça apporte au client.");
+  chk.innerHTML=tips.length?`<div class="callout amber">${tips.join("<br>")}</div>`:`<div class="callout green">Les 3 parties sont là. Relis : l'avantage parle-t-il du client ? la preuve est-elle vérifiable ?</div>`;
+}
+["#bC","#bA","#bP"].forEach(s=>$(s).addEventListener("input",build)); build();
+
+/* ---------- 7. JUSTIF ---------- */
+const JQ=[
+ {t:"Les Deux Gourmands fabriquent 3 000 biscuits par jour dans la ferme de famille.",ok:false,why:"Cette phrase <b>décrit l'entreprise</b> mais ne justifie rien : où est le marché ? Une justification s'appuie sur des faits du marché."},
+ {t:"Ils ont choisi un marché en croissance (+ 3,16 % entre 2012 et 2013). Il est concurrentiel, mais les Français sont attachés au made in France : leur offre 100 % locale et leurs valeurs de proximité et de transparence répondent à cette attente.",ok:true,why:"Les 3 ingrédients sont là : <b>croissance chiffrée</b>, <b>marché concurrentiel</b> et <b>tendance favorable</b>, avec le lien vers <b>l'offre et la valeur</b> des fondateurs."},
+ {t:"Parce que les biscuits sont bons et que les fondateurs sont sortis de l'ESSEC.",ok:false,why:"Pas de justification : aucun fait sur le marché, aucun chiffre. Le diplôme des fondateurs n'est pas une raison liée au choix du marché."},
+ {t:"Ils ont choisi ce marché parce qu'il y a beaucoup de concurrents.",ok:false,why:"Une phrase isolée, sans chiffre, qui ne dit pas pourquoi cela les <b>favorise</b>. Il faut aussi la croissance du marché et la tendance made in France."}
+];
+(function(){
+  const box=$("#jq"), fb=$("#jf");
+  JQ.forEach(o=>{
+    const b=document.createElement("button"); b.className="opt"; b.textContent=o.t;
+    b.addEventListener("click",()=>{
+      box.querySelectorAll("button").forEach((x,i)=>{x.disabled=true; if(JQ[i].ok)x.classList.add("ok");});
+      if(!o.ok) b.classList.add("ko");
+      fb.className="fb show "+(o.ok?"good":"bad"); fb.innerHTML=(o.ok?"<b>Bonne réponse.</b> ":"<b>Pas celle-ci.</b> ")+o.why;
+    });
+    box.appendChild(b);
+  });
+})();
+})();
+</script>
+</body>
+</html>
